@@ -1,0 +1,13 @@
+[project]
+name = "foundry-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "langchain>=1.5.2",
+    "langchain-azure-ai>=1.2.3",
+    "langchain-openai>=1.8.5",
+    "openai>=3.60.0",
+]
