@@ -199,6 +199,36 @@ wheels = [
 ]
 
 [[package]]
+name = "azure-ai-voicelive"
+version = "1.3.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-core" },
+    { name = "isodate" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5c/8a/94f18826b2e6f46883750124a803258bcb421cabb6824bb8d76bcc4c22ad/azure_ai_voicelive-1.3.1.tar.gz", hash = "sha256:4aa957efa4d00115381e5d17c361825e2f15fcfa7715f1e06b115b733f16d5d4", size = 267993, upload-time = "2026-10-23T17:59:14.896Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/56/47/00b3ab865302a390a8c45c8faa35294984aef8adabaa6c7032fa44df3d62/azure_ai_voicelive-1.3.1-py3-none-any.whl", hash = "sha256:d4a6c6d7899973f6bd86f6f3afcf3b79d4345ceb5e83e00e0a86351495200f09", size = 160772, upload-time = "2026-10-23T17:59:16.834Z" },
+]
+
+[[package]]
+name = "azure-cognitiveservices-speech"
+version = "1.53.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-core" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/bf/41/4cd855384dbaf823c509ab4bea3d1fd5497837f1fd989b52837290c80163/azure_cognitiveservices_speech-1.53.1-py3-none-macosx_10_14_x86_64.whl", hash = "sha256:afe9e6859ebff6d6a9b303be02fbd1da1e64362baa60148b410b936ed1271a93", size = 3287379, upload-time = "2026-11-15T00:18:02.062Z" },
+    { url = "https://files.pythonhosted.org/packages/e3/00/28ae087598b48270a883e2572102016e1641f784aff796ed43c099db4f35/azure_cognitiveservices_speech-1.53.1-py3-none-macosx_11_0_arm64.whl", hash = "sha256:6ca1a8a0a52937776203a7b1de6acb9eee213efe7375bb91844976e4467c5481", size = 3086283, upload-time = "2026-11-15T00:18:04.339Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/f7/1dd7fbbf5cf0365c3aaa7bb5ad45f67a4e52c467a844f5cbc5ce70c304cc/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux1_x86_64.whl", hash = "sha256:64b6b4ea96646066dfb53b56e50ce8229ac6d22e8e188a73827ccb50136d2a78", size = 2692185, upload-time = "2026-11-15T00:18:06.439Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/ac/3f67ec66a86dab31b7c95fbfa45449d1300a9ef33d67279510d0c0fdeb34/azure_cognitiveservices_speech-1.53.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:51d437cf90f7f838e494111e391c2e6fd35b5be3d3020b13f0edf5932b617236", size = 2653103, upload-time = "2026-11-15T00:18:08.191Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/a7/8a8d6639680a71f916211d12ff7e6c6396dfa8ae10e2abf329e892a3cfaa/azure_cognitiveservices_speech-1.53.1-py3-none-win_amd64.whl", hash = "sha256:9322a366001f9a353ee46bf498daf4768129f2b1dcf77866ffaae28c3a64b140", size = 2490540, upload-time = "2026-11-15T00:18:10.075Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/8d/b4669f46c370ec2efa0a92bc3e1b0efe6acfff0c630e70b44edeb9a4dcf9/azure_cognitiveservices_speech-1.53.1-py3-none-win_arm64.whl", hash = "sha256:7aea6e52fa828c2e0991a682c6f601a543b72bf4f35adfff00971bcf8d651418", size = 2318233, upload-time = "2026-11-15T00:18:12.251Z" },
+]
+
+[[package]]
 name = "azure-common"
 version = "1.1.28"
 source = { registry = "https://pypi.org/simple" }
@@ -516,20 +546,26 @@ name = "foundry-demo"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "azure-ai-voicelive" },
+    { name = "azure-cognitiveservices-speech" },
     { name = "dotenv" },
     { name = "langchain" },
     { name = "langchain-azure-ai" },
     { name = "langchain-openai" },
     { name = "openai" },
+    { name = "pyaudio" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "azure-ai-voicelive", specifier = ">=1.3.1" },
+    { name = "azure-cognitiveservices-speech", specifier = ">=1.53.1" },
     { name = "dotenv", specifier = ">=0.9.9" },
     { name = "langchain", specifier = ">=1.5.2" },
     { name = "langchain-azure-ai", specifier = ">=1.2.3" },
     { name = "langchain-openai", specifier = ">=1.8.5" },
     { name = "openai", specifier = ">=3.60.0" },
+    { name = "pyaudio", specifier = ">=0.2.14" },
 ]
 
 [[package]]
@@ -1254,6 +1290,12 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/57/be/bcc053f66a97355683884b448198e79580fae8e8fa4d96b9bb01614e9913/propcache-0.5.4-cp315-cp315t-win_arm64.whl", hash = "sha256:dc4242ca653c9b30ab51c5f8193323e7bc0928f897ee9103201e59a43abcb72e", size = 45625, upload-time = "2026-09-16T00:17:11.377Z" },
     { url = "https://files.pythonhosted.org/packages/f5/cd/785c64ed382f3f04201870267b02783f63b4678c2acfddc177a3ebcc2727/propcache-0.5.4-py3-none-any.whl", hash = "sha256:62c60aec739ed00124573cce1178138fd690c7676352d67a37328c1cf51d7468", size = 16338, upload-time = "2026-09-16T00:17:13.106Z" },
 ]
+
+[[package]]
+name = "pyaudio"
+version = "0.2.14"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/26/1d/8878c7752febb0f6716a7e1a52cb92ac98871c5aa522cba181878091607c/PyAudio-0.2.14.tar.gz", hash = "sha256:78dfff3879b4994d1f4fc6485646a57755c6ee3c19647a491f790a0895bd2f87", size = 47066, upload-time = "2023-11-07T07:11:48.806Z" }
 
 [[package]]
 name = "pycparser"
